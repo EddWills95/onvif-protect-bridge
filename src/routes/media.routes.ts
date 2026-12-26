@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { MediaController } from "../controllers/MediaController";
 import { soapMiddleware } from "../middleware/soap.middleware";
+import { actionNotSupportedFault } from "../utils/soapFault";
 
 type Variables = {
   soapAction: string;
@@ -17,7 +18,10 @@ export function createMediaRoutes(
     const response = controller.handle(action, c);
 
     if (!response) {
-      return c.text(`Unsupported Media action: ${action}`, 500);
+      console.warn(`Unsupported Media action: ${action}`);
+      return c.body(actionNotSupportedFault("Media", action), 500, {
+        "Content-Type": "application/soap+xml",
+      });
     }
 
     return response;

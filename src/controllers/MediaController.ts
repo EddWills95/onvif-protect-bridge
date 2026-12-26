@@ -4,12 +4,18 @@ import { getProfiles } from "../services/media/getProfiles";
 import { getVideoSources } from "../services/media/getVideoSources";
 import { getStreamUri } from "../services/media/getStreamUri";
 import { getSnapshotUri } from "../services/media/getSnapshotUri";
+import { getVideoEncoderConfigurationOptions } from "../services/media/getVideoEncoderConfigurationOptions";
+import { getVideoEncoderConfigurations } from "../services/media/getVideoEncoderConfigurations";
+import { getVideoSourceConfigurations } from "../services/media/getVideoSourceConfigurations";
 
 type MediaAction =
   | "GetProfiles"
   | "GetVideoSources"
   | "GetStreamUri"
-  | "GetSnapshotUri";
+  | "GetSnapshotUri"
+  | "GetVideoEncoderConfigurationOptions"
+  | "GetVideoEncoderConfigurations"
+  | "GetVideoSourceConfigurations";
 
 interface MediaControllerParams {
   cameras: Camera[];
@@ -32,6 +38,21 @@ export class MediaController {
         return this.getStreamUri(c);
       case "GetSnapshotUri":
         return this.getSnapshotUri(c);
+      case "GetVideoEncoderConfigurationOptions":
+        return this.soapResponse(
+          c,
+          getVideoEncoderConfigurationOptions(this.params.cameras[0])
+        );
+      case "GetVideoEncoderConfigurations":
+        return this.soapResponse(
+          c,
+          getVideoEncoderConfigurations(this.params.cameras)
+        );
+      case "GetVideoSourceConfigurations":
+        return this.soapResponse(
+          c,
+          getVideoSourceConfigurations(this.params.cameras)
+        );
       default:
         return null;
     }
