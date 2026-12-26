@@ -10,7 +10,7 @@ networks:
 
 services:
   cam1:
-    image: eddwills95/onvif-protect-bridge:latest
+    image: eddwills95/onvif-protect-bridge:1.0.4
     restart: unless-stopped
     environment:
       CAMERA_ID: cam1
@@ -20,11 +20,14 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.101
+        ipv4_address: 192.168.1.31
         mac_address: "e6:14:3a:8b:84:df"
 
   cam2:
-    image: eddwills95/onvif-protect-bridge:latest
+    # Local build of fix/onvif-video-encoder-options, needed for AI Port pairing.
+    # Not on Docker Hub: load the saved image (or build this branch) before deploying,
+    # and do not re-pull images when updating the stack.
+    image: onvif-protect-bridge:aiport-fix
     restart: unless-stopped
     environment:
       CAMERA_ID: cam2
@@ -34,11 +37,11 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.103
+        ipv4_address: 192.168.1.32
         mac_address: "e2:ac:50:57:27:fe"
 
   cam3:
-    image: eddwills95/onvif-protect-bridge:latest
+    image: eddwills95/onvif-protect-bridge:1.0.4
     restart: unless-stopped
     environment:
       CAMERA_ID: cam3
@@ -48,11 +51,11 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.104
+        ipv4_address: 192.168.1.33
         mac_address: "9e:56:01:3e:fc:e5"
 
   cam4:
-    image: eddwills95/onvif-protect-bridge:latest
+    image: eddwills95/onvif-protect-bridge:1.0.4
     restart: unless-stopped
     environment:
       CAMERA_ID: cam4
@@ -62,11 +65,11 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.105
+        ipv4_address: 192.168.1.34
         mac_address: "86:72:e8:a9:e8:01"
 
   cam5:
-    image: eddwills95/onvif-protect-bridge:latest
+    image: eddwills95/onvif-protect-bridge:1.0.4
     restart: unless-stopped
     environment:
       CAMERA_ID: cam5
@@ -76,11 +79,11 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.106
+        ipv4_address: 192.168.1.35
         mac_address: "7a:2d:dd:97:73:7f"
 
   cam6:
-    image: eddwills95/onvif-protect-bridge:latest
+    image: eddwills95/onvif-protect-bridge:1.0.4
     restart: unless-stopped
     environment:
       CAMERA_ID: cam6
@@ -90,5 +93,5 @@ services:
       RTSP_STREAM_PORT: "8554"
     networks:
       onvif:
-        ipv4_address: 192.168.1.107
+        ipv4_address: 192.168.1.36
         mac_address: "2a:32:bf:53:05:13"

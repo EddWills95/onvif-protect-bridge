@@ -79,4 +79,4 @@ Every ONVIF request is a `POST` with a SOAP envelope. `soapMiddleware` parses th
 
 ### XAddr URLs and Protect Compatibility
 
-The `XAddr` fields in `GetCapabilities` and `GetServices` responses must exactly match the server's endpoint. In Docker mode the container's own macvlan IP is used (e.g. `http://192.168.1.101:8080/onvif/device_service`). The WS-Discovery `ProbeMatch` `XAddrs` must also match — this is how Protect knows where to send subsequent requests.
+The `XAddr` fields in `GetCapabilities` and `GetServices` responses must exactly match the server's endpoint. In Docker mode the container's own macvlan IP is used (e.g. `http://192.168.1.31:8080/onvif/device_service`). The WS-Discovery `ProbeMatch` `XAddrs` must also match — this is how Protect knows where to send subsequent requests.
